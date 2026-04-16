@@ -145,13 +145,14 @@ document.addEventListener('DOMContentLoaded', function() {
             // Show loading state
             showLoadingState(true);
 
-            // Disable only visible inputs — never disable hidden fields
-            // (disabled inputs are excluded from form submission, which breaks CSRF token)
+            // Disable visible inputs and button to prevent double-submit
             const inputs = loginForm.querySelectorAll('input:not([type="hidden"]), button');
             inputs.forEach(input => input.disabled = true);
 
-            // Submit form after a short delay to show loading state
+            // Re-enable everything right before submit — disabled fields are
+            // excluded from POST data, which would break CSRF and credential checks
             setTimeout(() => {
+                inputs.forEach(input => input.disabled = false);
                 this.submit();
             }, 500);
         });
