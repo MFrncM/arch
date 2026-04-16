@@ -1,0 +1,24 @@
+# Claude session files
+.claude/
+
+# Temporary / test files
+cookie.txt
+*.tmp
+*.log
+
+# Database dumps (contain credentials / data)
+*.sql
+
+# Environment config (if added later)
+.env
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
